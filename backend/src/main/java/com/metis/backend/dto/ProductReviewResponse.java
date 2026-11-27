@@ -1,4 +1,3 @@
-
 package com.metis.backend.dto;
 
 import java.time.LocalDateTime;
@@ -11,6 +10,7 @@ public class ProductReviewResponse {
     private String comment;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+    private boolean isOwner;
 
     public ProductReviewResponse(
             Long id,
@@ -18,7 +18,8 @@ public class ProductReviewResponse {
             Integer rating,
             String comment,
             LocalDateTime createdAt,
-            LocalDateTime updatedAt) {
+            LocalDateTime updatedAt,
+            boolean isOwner) {
 
         this.id = id;
         this.reviewerName = reviewerName;
@@ -26,6 +27,7 @@ public class ProductReviewResponse {
         this.comment = comment;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
+        this.isOwner = isOwner;
     }
 
     public Long getId() {
@@ -50,5 +52,9 @@ public class ProductReviewResponse {
 
     public LocalDateTime getUpdatedAt() {
         return updatedAt;
+    }
+
+    public boolean isOwner() {
+        return isOwner;
     }
 }

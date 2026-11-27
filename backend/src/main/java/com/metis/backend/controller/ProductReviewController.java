@@ -25,9 +25,10 @@ public class ProductReviewController {
 
     @GetMapping
     public List<ProductReviewResponse> getReviews(
-            @PathVariable Long productId) {
+            @PathVariable Long productId,
+            Authentication authentication) {
 
-        return reviewService.getReviews(productId);
+        return reviewService.getReviews(productId, authentication);
     }
 
     @GetMapping("/summary")

@@ -1,0 +1,492 @@
+
+.admin-orders-page {
+    min-height: 70vh;
+    padding-top: 48px;
+    padding-bottom: 80px;
+}
+
+.admin-orders-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.admin-orders-header h1 {
+    color: #172b4d;
+    font-size: 2rem;
+    margin: 10px 0;
+}
+
+.admin-orders-header p {
+    color: #718096;
+    margin: 0;
+}
+
+.admin-orders-total {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.admin-orders-total strong {
+    color: #172b4d;
+    font-size: 1.8rem;
+}
+
+.admin-orders-total span {
+    color: #8995a7;
+    font-size: 0.85rem;
+}
+
+.admin-orders-panel {
+    background: #fff;
+    border: 1px solid #e7edf5;
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.admin-orders-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.admin-orders-toolbar h2 {
+    color: #172b4d;
+    font-size: 1.15rem;
+    margin: 0 0 6px;
+}
+
+.admin-orders-toolbar p {
+    color: #8995a7;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+.admin-orders-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-orders-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 230px;
+    padding: 10px 12px;
+    color: #8995a7;
+    background: #f8fafd;
+    border: 1px solid #e7edf5;
+    border-radius: 8px;
+}
+
+.admin-orders-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    color: #263b59;
+    background: transparent;
+    font: inherit;
+    font-size: 0.87rem;
+}
+
+.admin-orders-filters select,
+.admin-status-update select {
+    padding: 11px 12px;
+    color: #52627a;
+    background: #fff;
+    border: 1px solid #dce4ee;
+    border-radius: 8px;
+    outline: none;
+    font: inherit;
+    font-size: 0.85rem;
+}
+
+.admin-orders-filters select:focus,
+.admin-status-update select:focus {
+    border-color: #6da4e0;
+}
+
+.admin-orders-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.admin-orders-table th {
+    padding: 14px;
+    color: #8995a7;
+    background: #f8fafd;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.admin-orders-table td {
+    padding: 16px 14px;
+    color: #52627a;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 0.87rem;
+}
+
+.admin-orders-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-orders-table td strong {
+    color: #263b59;
+}
+
+.admin-order-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    color: #3478c9;
+    background: #edf5ff;
+    font-size: 0.73rem;
+    font-weight: 700;
+}
+
+.admin-order-badge.status-delivered {
+    color: #25834b;
+    background: #e8f7ee;
+}
+
+.admin-order-badge.status-cancelled {
+    color: #c53030;
+    background: #fff0f0;
+}
+
+.admin-order-badge.status-shipped {
+    color: #6952b5;
+    background: #f0edff;
+}
+
+.admin-order-badge.status-processing,
+.admin-order-badge.status-confirmed {
+    color: #a66a12;
+    background: #fff6e5;
+}
+
+.admin-view-order-button {
+    padding: 8px 12px;
+    color: #3478c9;
+    background: #edf5ff;
+    border: none;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.admin-view-order-button:hover {
+    background: #dcecff;
+}
+
+.admin-orders-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 50px 20px;
+    color: #8995a7;
+    background: #f8fafd;
+    border-radius: 10px;
+}
+
+.admin-orders-empty p {
+    margin: 0;
+}
+
+.admin-orders-alert {
+    padding: 13px 16px;
+    margin-bottom: 16px;
+    border-radius: 9px;
+    font-size: 0.88rem;
+}
+
+.admin-orders-alert.error {
+    color: #c53030;
+    background: #fff5f5;
+    border: 1px solid #fed7d7;
+}
+
+.admin-orders-alert.success {
+    color: #25834b;
+    background: #e8f7ee;
+    border: 1px solid #c6ecd4;
+}
+
+/* Order details modal */
+
+.admin-order-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(18, 32, 52, 0.5);
+    overflow-y: auto;
+}
+
+.admin-order-modal {
+    width: 100%;
+    max-width: 680px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 16px;
+    padding: 26px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.admin-order-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #edf0f5;
+    margin-bottom: 20px;
+}
+
+.admin-order-modal-header h2 {
+    color: #172b4d;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.admin-order-modal-header p {
+    color: #8995a7;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+.admin-order-modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 8px;
+    color: #718096;
+    background: #f3f6fa;
+    cursor: pointer;
+}
+
+.admin-order-modal-close:hover {
+    color: #263b59;
+    background: #e8edf4;
+}
+
+.admin-order-modal-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.admin-order-detail-section {
+    padding-bottom: 22px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.admin-order-detail-section:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.admin-order-detail-section h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #263b59;
+    font-size: 0.98rem;
+    margin: 0 0 17px;
+}
+
+.admin-order-detail-section h3 svg {
+    color: #3478c9;
+}
+
+.admin-order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 13px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.admin-order-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.admin-order-item > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.admin-order-item strong {
+    color: #263b59;
+    font-size: 0.9rem;
+}
+
+.admin-order-item span {
+    color: #8995a7;
+    font-size: 0.82rem;
+}
+
+.admin-order-address {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #718096;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.admin-order-address strong {
+    color: #263b59;
+}
+
+.admin-order-payment-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px 0;
+    color: #8995a7;
+    font-size: 0.87rem;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.admin-order-payment-row strong {
+    color: #263b59;
+    text-align: right;
+}
+
+.admin-order-payment-row.total {
+    border-bottom: none;
+    padding-top: 17px;
+}
+
+.admin-order-payment-row.total strong {
+    color: #172b4d;
+    font-size: 1.1rem;
+}
+
+.admin-current-order-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.admin-current-order-status > span:first-child {
+    color: #718096;
+    font-size: 0.87rem;
+}
+
+.admin-status-update {
+    display: flex;
+    gap: 12px;
+}
+
+.admin-status-update select {
+    flex: 1;
+    min-width: 0;
+}
+
+.admin-update-status-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 16px;
+    color: #fff;
+    background: #3478c9;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.admin-update-status-button:hover {
+    background: #205da5;
+}
+
+.admin-update-status-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.admin-terminal-status {
+    padding: 13px;
+    color: #718096;
+    background: #f8fafd;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+@media (max-width: 850px) {
+    .admin-orders-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-orders-filters {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .admin-orders-search {
+        flex: 1;
+    }
+}
+
+@media (max-width: 550px) {
+    .admin-orders-page {
+        padding-top: 30px;
+    }
+
+    .admin-orders-header {
+        align-items: flex-start;
+    }
+
+    .admin-orders-panel {
+        padding: 16px;
+    }
+
+    .admin-order-modal {
+        padding: 18px;
+    }
+
+    .admin-status-update {
+        flex-direction: column;
+    }
+
+    .admin-update-status-button {
+        width: 100%;
+    }
+}

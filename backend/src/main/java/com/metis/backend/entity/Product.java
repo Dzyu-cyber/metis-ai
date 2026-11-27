@@ -3,6 +3,8 @@ package com.metis.backend.entity;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "products")
@@ -28,6 +30,14 @@ public class Product {
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;
 
+    @OneToMany(
+            mappedBy = "product",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    @OrderBy("isPrimary DESC, displayOrder ASC, createdAt ASC")
+    private List<ProductImage> images = new ArrayList<>();
+
     public Product() {
     }
 
@@ -43,6 +53,16 @@ public class Product {
         this.price = price;
         this.stockQuantity = stockQuantity;
         this.category = category;
+    }
+
+    public void addImage(ProductImage image) {
+        images.add(image);
+        image.setProduct(this);
+    }
+
+    public void removeImage(ProductImage image) {
+        images.remove(image);
+        image.setProduct(null);
     }
 
     public Long getId() {
@@ -87,5 +107,9 @@ public class Product {
 
     public void setCategory(Category category) {
         this.category = category;
+    }
+
+    public List<ProductImage> getImages() {
+        return images;
     }
 }

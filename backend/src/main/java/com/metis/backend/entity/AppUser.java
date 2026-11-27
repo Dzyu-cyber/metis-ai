@@ -1,4 +1,3 @@
-
 package com.metis.backend.entity;
 
 import jakarta.persistence.*;

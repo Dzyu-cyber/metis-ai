@@ -1,0 +1,239 @@
+
+.order-history-page {
+    min-height: 65vh;
+    padding-top: 56px;
+    padding-bottom: 80px;
+}
+
+.order-history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 36px;
+}
+
+.order-history-header h1 {
+    margin: 10px 0;
+    color: #172b4d;
+    font-size: 2rem;
+}
+
+.order-history-header p {
+    margin: 0;
+    color: #718096;
+}
+
+.order-history-shop-link,
+.order-history-card-bottom a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #3478c9;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.order-history-shop-link:hover,
+.order-history-card-bottom a:hover {
+    color: #205da5;
+}
+
+.order-history-message {
+    color: #718096;
+    padding: 40px 0;
+}
+
+.order-history-error {
+    color: #c53030;
+    background: #fff5f5;
+    border: 1px solid #fed7d7;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.order-history-empty {
+    text-align: center;
+    background: #fff;
+    border: 1px solid #e7edf5;
+    border-radius: 16px;
+    padding: 64px 24px;
+}
+
+.order-history-empty-icon,
+.order-history-order-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #3478c9;
+    background: #edf5ff;
+    border-radius: 12px;
+}
+
+.order-history-empty-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 20px;
+}
+
+.order-history-empty h2 {
+    color: #172b4d;
+    margin-bottom: 8px;
+}
+
+.order-history-empty p {
+    color: #718096;
+    margin-bottom: 24px;
+}
+
+.order-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.order-history-count {
+    color: #718096;
+    font-size: 0.9rem;
+}
+
+.order-history-card {
+    background: #fff;
+    border: 1px solid #e7edf5;
+    border-radius: 14px;
+    padding: 22px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.order-history-card:hover {
+    border-color: #c6dcf5;
+    box-shadow: 0 5px 18px rgba(35, 73, 120, 0.06);
+}
+
+.order-history-card-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.order-history-order-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+}
+
+.order-history-order-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+
+.order-history-order-info span,
+.order-history-card-details span {
+    color: #8995a7;
+    font-size: 0.82rem;
+}
+
+.order-history-order-info strong {
+    color: #172b4d;
+    overflow-wrap: anywhere;
+}
+
+.order-status {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: #edf5ff;
+    color: #3478c9;
+    white-space: nowrap;
+}
+
+.status-delivered {
+    background: #e8f7ee;
+    color: #25834b;
+}
+
+.status-cancelled {
+    background: #fff0f0;
+    color: #c53030;
+}
+
+.status-shipped {
+    background: #f0edff;
+    color: #6952b5;
+}
+
+.status-processing,
+.status-confirmed {
+    background: #fff6e5;
+    color: #a66a12;
+}
+
+.order-history-card-details {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    padding: 24px 0;
+    margin-top: 18px;
+    border-top: 1px solid #edf0f5;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.order-history-card-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.order-history-card-details strong {
+    color: #263b59;
+    font-size: 0.92rem;
+}
+
+.order-history-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-top: 18px;
+    color: #718096;
+    font-size: 0.85rem;
+}
+
+.order-history-card-bottom a {
+    font-size: 0.88rem;
+}
+
+@media (max-width: 700px) {
+    .order-history-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .order-history-card-details {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .order-history-card-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 420px) {
+    .order-history-card {
+        padding: 16px;
+    }
+
+    .order-history-card-top {
+        flex-wrap: wrap;
+    }
+
+    .order-history-card-top .order-status {
+        margin-left: 58px;
+    }
+}

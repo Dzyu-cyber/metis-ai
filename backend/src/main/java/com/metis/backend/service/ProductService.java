@@ -4,12 +4,15 @@ import com.metis.backend.dto.ProductRequest;
 import com.metis.backend.dto.ProductResponse;
 import com.metis.backend.dto.ProductPageResponse;
 import com.metis.backend.entity.Category;
+import com.metis.backend.entity.InventoryMovementType;
 import com.metis.backend.entity.Product;
+import com.metis.backend.entity.ProductImage;
 import com.metis.backend.exception.ResourceNotFoundException;
 import com.metis.backend.repository.CategoryRepository;
 import com.metis.backend.repository.ProductRepository;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -25,15 +28,19 @@ public class ProductService {
 
     private final ProductRepository productRepository;
     private final CategoryRepository categoryRepository;
+    private final InventoryService inventoryService;
 
     public ProductService(
             ProductRepository productRepository,
-            CategoryRepository categoryRepository) {
-
+            CategoryRepository categoryRepository,
+            InventoryService inventoryService
+    ) {
         this.productRepository = productRepository;
         this.categoryRepository = categoryRepository;
+        this.inventoryService = inventoryService;
     }
 
+    @Transactional(readOnly = true)
     public List<ProductResponse> getAllProducts() {
         return productRepository.findAll()
                 .stream()
@@ -41,33 +48,50 @@ public class ProductService {
                 .toList();
     }
 
+    @Transactional(readOnly = true)
     public Optional<ProductResponse> getProductById(Long id) {
         return productRepository.findById(id)
                 .map(this::toResponse);
     }
 
+    @Transactional
     public ProductResponse createProduct(ProductRequest request) {
 
         Category category = categoryRepository.findById(request.getCategoryId())
                 .orElseThrow(() ->
                         new ResourceNotFoundException("Category not found"));
 
+        int initialStock = request.getStockQuantity();
+
         Product product = new Product(
                 request.getName(),
                 request.getDescription(),
                 request.getPrice(),
-                request.getStockQuantity(),
+                0,
                 category
         );
 
         Product savedProduct = productRepository.save(product);
 
+        // Record the initial inventory instead of silently assigning stock.
+        if (initialStock > 0) {
+            inventoryService.recordMovement(
+                    savedProduct,
+                    initialStock,
+                    InventoryMovementType.RESTOCK,
+                    null,
+                    "Initial stock recorded when product was created"
+            );
+        }
+
         return toResponse(savedProduct);
     }
 
+    @Transactional
     public Optional<ProductResponse> updateProduct(
             Long id,
-            ProductRequest request) {
+            ProductRequest request
+    ) {
 
         return productRepository.findById(id)
                 .map(product -> {
@@ -75,18 +99,23 @@ public class ProductService {
                     Category category = categoryRepository
                             .findById(request.getCategoryId())
                             .orElseThrow(() ->
-                                    new ResourceNotFoundException("Category not found"));
+                                    new ResourceNotFoundException(
+                                            "Category not found"
+                                    ));
 
                     product.setName(request.getName());
                     product.setDescription(request.getDescription());
                     product.setPrice(request.getPrice());
-                    product.setStockQuantity(request.getStockQuantity());
                     product.setCategory(category);
+
+                    // Stock is intentionally not updated here.
+                    // All stock changes must use InventoryService.
 
                     return toResponse(productRepository.save(product));
                 });
     }
 
+    @Transactional
     public boolean deleteProduct(Long id) {
 
         if (!productRepository.existsById(id)) {
@@ -97,6 +126,7 @@ public class ProductService {
         return true;
     }
 
+    @Transactional(readOnly = true)
     public ProductPageResponse searchProducts(
             String keyword,
             Long categoryId,
@@ -105,7 +135,8 @@ public class ProductService {
             int page,
             int size,
             String sortBy,
-            String direction) {
+            String direction
+    ) {
 
         if (minPrice != null && maxPrice != null
                 && minPrice.compareTo(maxPrice) > 0) {
@@ -164,6 +195,19 @@ public class ProductService {
 
     private ProductResponse toResponse(Product product) {
 
+        List<ProductImage> images = product.getImages();
+
+        String primaryImageUrl = images.stream()
+                .filter(image -> Boolean.TRUE.equals(image.getIsPrimary()))
+                .findFirst()
+                .map(ProductImage::getImageUrl)
+                .orElseGet(() ->
+                        images.stream()
+                                .findFirst()
+                                .map(ProductImage::getImageUrl)
+                                .orElse(null)
+                );
+
         return new ProductResponse(
                 product.getId(),
                 product.getName(),
@@ -171,7 +215,8 @@ public class ProductService {
                 product.getPrice(),
                 product.getStockQuantity(),
                 product.getCategory().getId(),
-                product.getCategory().getName()
+                product.getCategory().getName(),
+                primaryImageUrl
         );
     }
 }

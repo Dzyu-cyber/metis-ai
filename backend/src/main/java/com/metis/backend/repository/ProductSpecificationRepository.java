@@ -15,4 +15,15 @@ public interface ProductSpecificationRepository
             Long id,
             Long productId
     );
+
+    boolean existsByProduct_IdAndSpecNameIgnoreCase(
+            Long productId,
+            String specName
+    );
+
+    boolean existsByProduct_IdAndSpecNameIgnoreCaseAndIdNot(
+            Long productId,
+            String specName,
+            Long id
+    );
 }

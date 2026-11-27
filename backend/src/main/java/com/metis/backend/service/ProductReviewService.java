@@ -16,11 +16,12 @@ import com.metis.backend.repository.UserRepository;
 
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
-
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ProductReviewService {
@@ -39,16 +40,21 @@ public class ProductReviewService {
         this.userRepository = userRepository;
     }
 
-    public List<ProductReviewResponse> getReviews(Long productId) {
+    public List<ProductReviewResponse> getReviews(
+            Long productId,
+            Authentication authentication) {
 
         if (!productRepository.existsById(productId)) {
             throw new ResourceNotFoundException("Product not found");
         }
 
+        AppUser currentUser = getOptionalAuthenticatedUser(authentication)
+                .orElse(null);
+
         return reviewRepository
                 .findAllByProduct_IdOrderByCreatedAtDesc(productId)
                 .stream()
-                .map(this::toResponse)
+                .map(review -> toResponse(review, currentUser))
                 .toList();
     }
 
@@ -91,7 +97,9 @@ public class ProductReviewService {
 
         review.setUser(user);
 
-        return toResponse(reviewRepository.save(review));
+        ProductReview savedReview = reviewRepository.save(review);
+
+        return toResponse(savedReview, user);
     }
 
     @Transactional
@@ -111,7 +119,9 @@ public class ProductReviewService {
         review.setRating(request.getRating());
         review.setComment(request.getComment());
 
-        return toResponse(reviewRepository.save(review));
+        ProductReview updatedReview = reviewRepository.save(review);
+
+        return toResponse(updatedReview, user);
     }
 
     @Transactional
@@ -132,9 +142,26 @@ public class ProductReviewService {
 
     private AppUser getAuthenticatedUser(Authentication authentication) {
 
+        if (authentication == null || !authentication.isAuthenticated()) {
+            throw new AccessDeniedException("Authentication is required");
+        }
+
         return userRepository.findByEmail(authentication.getName())
                 .orElseThrow(() ->
                         new ResourceNotFoundException("User not found"));
+    }
+
+    private Optional<AppUser> getOptionalAuthenticatedUser(
+            Authentication authentication) {
+
+        if (authentication == null
+                || !authentication.isAuthenticated()
+                || authentication.getAuthorities().contains(
+                new SimpleGrantedAuthority("ROLE_ANONYMOUS"))) {
+            return Optional.empty();
+        }
+
+        return userRepository.findByEmail(authentication.getName());
     }
 
     private void verifyOwnership(
@@ -157,7 +184,13 @@ public class ProductReviewService {
         }
     }
 
-    private ProductReviewResponse toResponse(ProductReview review) {
+    private ProductReviewResponse toResponse(
+            ProductReview review,
+            AppUser currentUser) {
+
+        boolean isOwner = currentUser != null
+                && review.getUser() != null
+                && review.getUser().getId().equals(currentUser.getId());
 
         return new ProductReviewResponse(
                 review.getId(),
@@ -165,7 +198,8 @@ public class ProductReviewService {
                 review.getRating(),
                 review.getComment(),
                 review.getCreatedAt(),
-                review.getUpdatedAt()
+                review.getUpdatedAt(),
+                isOwner
         );
     }
 }

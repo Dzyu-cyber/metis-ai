@@ -1,122 +1,122 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { Link, Route, Routes } from "react-router-dom";
 
-function App() {
-  const [count, setCount] = useState(0)
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+import HomePage from "./pages/HomePage";
+import ProductsPage from "./pages/ProductsPage";
+import ProductDetailsPage from "./pages/ProductDetailsPage";
+import LoginPage from "./pages/LoginPage";
+import RegisterPage from "./pages/RegisterPage";
+import CartPage from "./pages/CartPage";
+import WishlistPage from "./pages/WishlistPage";
+import CheckoutPage from "./pages/CheckoutPage";
+import PaymentSimulatorPage from "./pages/PaymentSimulatorPage";
+import OrderConfirmationPage from "./pages/OrderConfirmationPage";
+import OrderHistoryPage from "./pages/OrderHistoryPage";
+import OrderDetailsPage from "./pages/OrderDetailsPage";
+import MyAccountPage from "./pages/MyAccountPage";
 
-      <div className="ticks"></div>
+import AdminDashboardPage from "./pages/AdminDashboardPage";
+import AdminProductsPage from "./pages/AdminProductsPage";
+import AdminOrdersPage from "./pages/AdminOrdersPage";
+import AdminCategoriesPage from "./pages/AdminCategoriesPage";
+import AdminInventoryPage from "./pages/AdminInventoryPage";
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+import ProtectedRoute from "./routes/ProtectedRoute";
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+import { AuthProvider } from "./context/AuthContext";
+import { CartProvider } from "./context/CartContext";
+import { WishlistProvider } from "./context/WishlistContext";
+
+function ComingSoon() {
+    return (
+        <main className="coming-soon container">
+            <span className="eyebrow">METIS</span>
+            <h1>We're working on this page.</h1>
+            <p>This part of the store is coming soon.</p>
+
+            <Link to="/" className="primary-button">
+                Back to home
+            </Link>
+        </main>
+    );
 }
 
-export default App
+function App() {
+    return (
+        <AuthProvider>
+            <CartProvider>
+                <WishlistProvider>
+                    <Navbar />
+
+                    <Routes>
+                        <Route path="/" element={<HomePage />} />
+                        <Route path="/products" element={<ProductsPage />} />
+
+                        <Route
+                            path="/products/:id"
+                            element={<ProductDetailsPage />}
+                        />
+
+                        <Route path="/login" element={<LoginPage />} />
+                        <Route path="/register" element={<RegisterPage />} />
+
+                        <Route element={<ProtectedRoute />}>
+                            <Route path="/account" element={<MyAccountPage />} />
+                            <Route path="/cart" element={<CartPage />} />
+                            <Route path="/wishlist" element={<WishlistPage />} />
+                            <Route path="/checkout" element={<CheckoutPage />} />
+
+                            <Route
+                                path="/payment-simulator/:reference"
+                                element={<PaymentSimulatorPage />}
+                            />
+
+                            <Route
+                                path="/orders"
+                                element={<OrderHistoryPage />}
+                            />
+
+                            <Route
+                                path="/orders/:orderNumber"
+                                element={<OrderConfirmationPage />}
+                            />
+
+                            <Route
+                                path="/account/orders/:orderNumber"
+                                element={<OrderDetailsPage />}
+                            />
+                        </Route>
+
+                        <Route element={<ProtectedRoute requiredRole="ADMIN" />}>
+                            <Route path="/admin" element={<AdminDashboardPage />} />
+                            <Route
+                                path="/admin/products"
+                                element={<AdminProductsPage />}
+                            />
+                            <Route
+                                path="/admin/orders"
+                                element={<AdminOrdersPage />}
+                            />
+                            <Route
+                                path="/admin/categories"
+                                element={<AdminCategoriesPage />}
+                            />
+                            <Route
+                                path="/admin/inventory"
+                                element={<AdminInventoryPage />}
+                            />
+                        </Route>
+
+                        <Route path="*" element={<ComingSoon />} />
+                    </Routes>
+
+                    <Footer />
+                </WishlistProvider>
+            </CartProvider>
+        </AuthProvider>
+    );
+}
+
+export default App;
