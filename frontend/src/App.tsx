@@ -2,6 +2,7 @@ import { Link, Route, Routes } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import MetisSalesperson from "./components/MetisSalesperson";
 
 import HomePage from "./pages/HomePage";
 import ProductsPage from "./pages/ProductsPage";
@@ -16,6 +17,7 @@ import OrderConfirmationPage from "./pages/OrderConfirmationPage";
 import OrderHistoryPage from "./pages/OrderHistoryPage";
 import OrderDetailsPage from "./pages/OrderDetailsPage";
 import MyAccountPage from "./pages/MyAccountPage";
+import AssistantPage from "./pages/AssistantPage";
 
 import AdminDashboardPage from "./pages/AdminDashboardPage";
 import AdminProductsPage from "./pages/AdminProductsPage";
@@ -57,6 +59,11 @@ function App() {
                         <Route
                             path="/products/:id"
                             element={<ProductDetailsPage />}
+                        />
+
+                        <Route
+                            path="/assistant"
+                            element={<AssistantPage />}
                         />
 
                         <Route path="/login" element={<LoginPage />} />
@@ -111,6 +118,8 @@ function App() {
 
                         <Route path="*" element={<ComingSoon />} />
                     </Routes>
+
+                    <MetisSalesperson />
 
                     <Footer />
                 </WishlistProvider>

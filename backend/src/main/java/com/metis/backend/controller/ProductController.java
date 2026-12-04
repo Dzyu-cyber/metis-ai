@@ -3,6 +3,7 @@ package com.metis.backend.controller;
 import com.metis.backend.dto.ProductRequest;
 import com.metis.backend.dto.ProductResponse;
 import com.metis.backend.dto.ProductPageResponse;
+import com.metis.backend.dto.ProductCatalogueResponse;
 import com.metis.backend.service.ProductService;
 
 import jakarta.validation.Valid;
@@ -27,6 +28,11 @@ public class ProductController {
     @GetMapping
     public List<ProductResponse> getAllProducts() {
         return productService.getAllProducts();
+    }
+
+    @GetMapping("/catalogue-with-specifications")
+    public ProductCatalogueResponse getCatalogueWithSpecifications() {
+        return productService.getCatalogueWithSpecifications();
     }
 
     @GetMapping("/{id}")

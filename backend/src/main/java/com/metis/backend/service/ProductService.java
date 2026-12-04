@@ -3,13 +3,19 @@ package com.metis.backend.service;
 import com.metis.backend.dto.ProductRequest;
 import com.metis.backend.dto.ProductResponse;
 import com.metis.backend.dto.ProductPageResponse;
+import com.metis.backend.dto.ProductCatalogueResponse;
+
 import com.metis.backend.entity.Category;
 import com.metis.backend.entity.InventoryMovementType;
 import com.metis.backend.entity.Product;
 import com.metis.backend.entity.ProductImage;
+import com.metis.backend.entity.ProductSpecification;
+
 import com.metis.backend.exception.ResourceNotFoundException;
+
 import com.metis.backend.repository.CategoryRepository;
 import com.metis.backend.repository.ProductRepository;
+import com.metis.backend.repository.ProductSpecificationRepository;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,7 +26,10 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @Service
@@ -29,15 +38,18 @@ public class ProductService {
     private final ProductRepository productRepository;
     private final CategoryRepository categoryRepository;
     private final InventoryService inventoryService;
+    private final ProductSpecificationRepository productSpecificationRepository;
 
     public ProductService(
             ProductRepository productRepository,
             CategoryRepository categoryRepository,
-            InventoryService inventoryService
+            InventoryService inventoryService,
+            ProductSpecificationRepository productSpecificationRepository
     ) {
         this.productRepository = productRepository;
         this.categoryRepository = categoryRepository;
         this.inventoryService = inventoryService;
+        this.productSpecificationRepository = productSpecificationRepository;
     }
 
     @Transactional(readOnly = true)
@@ -52,6 +64,59 @@ public class ProductService {
     public Optional<ProductResponse> getProductById(Long id) {
         return productRepository.findById(id)
                 .map(this::toResponse);
+    }
+
+    @Transactional(readOnly = true)
+    public ProductCatalogueResponse getCatalogueWithSpecifications() {
+
+        List<Product> products = productRepository.findAll();
+
+        if (products.isEmpty()) {
+            return new ProductCatalogueResponse(0, List.of());
+        }
+
+        List<Long> productIds = products.stream()
+                .map(Product::getId)
+                .toList();
+
+        List<ProductSpecification> specifications =
+                productSpecificationRepository.findAllByProduct_IdIn(productIds);
+
+        Map<Long, List<ProductCatalogueResponse.SpecificationEntry>>
+                specificationsByProduct = new HashMap<>();
+
+        for (ProductSpecification specification : specifications) {
+
+            Long productId = specification.getProduct().getId();
+
+            ProductCatalogueResponse.SpecificationEntry entry =
+                    new ProductCatalogueResponse.SpecificationEntry(
+                            specification.getSpecName(),
+                            specification.getSpecValue()
+                    );
+
+            specificationsByProduct
+                    .computeIfAbsent(productId, key -> new ArrayList<>())
+                    .add(entry);
+        }
+
+        List<ProductCatalogueResponse.ProductEntry> result =
+                products.stream()
+                        .map(product ->
+                                new ProductCatalogueResponse.ProductEntry(
+                                        toResponse(product),
+                                        specificationsByProduct.getOrDefault(
+                                                product.getId(),
+                                                List.of()
+                                        )
+                                )
+                        )
+                        .toList();
+
+        return new ProductCatalogueResponse(
+                result.size(),
+                result
+        );
     }
 
     @Transactional
@@ -73,7 +138,6 @@ public class ProductService {
 
         Product savedProduct = productRepository.save(product);
 
-        // Record the initial inventory instead of silently assigning stock.
         if (initialStock > 0) {
             inventoryService.recordMovement(
                     savedProduct,
@@ -107,9 +171,6 @@ public class ProductService {
                     product.setDescription(request.getDescription());
                     product.setPrice(request.getPrice());
                     product.setCategory(category);
-
-                    // Stock is intentionally not updated here.
-                    // All stock changes must use InventoryService.
 
                     return toResponse(productRepository.save(product));
                 });
